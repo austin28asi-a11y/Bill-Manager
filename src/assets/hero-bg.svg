@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="hero-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0F1A"/>
+      <stop offset="40%" stop-color="#1A1035"/>
+      <stop offset="70%" stop-color="#2D1455"/>
+      <stop offset="100%" stop-color="#3D1A6E"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0.10"/>
+    </linearGradient>
+    <radialGradient id="glow-top" cx="0.7" cy="0.15" r="0.5">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-bottom" cx="0.25" cy="0.85" r="0.5">
+      <stop offset="0%" stop-color="#FF6B6B" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#7C3AED" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#F9F9FB" fill-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <!-- Base dark gradient -->
+  <rect width="1440" height="900" fill="url(#hero-grad)"/>
+  <!-- Grid overlay -->
+  <rect width="1440" height="900" fill="url(#grid)"/>
+  <rect width="1440" height="900" fill="url(#dot-grid)"/>
+  <!-- Accent gradient overlays -->
+  <rect width="1440" height="900" fill="url(#accent-grad)"/>
+  <rect width="1440" height="900" fill="url(#glow-top)"/>
+  <rect width="1440" height="900" fill="url(#glow-bottom)"/>
+  <!-- Abstract diagonal accent lines -->
+  <line x1="200" y1="0" x2="600" y2="900" stroke="#7C3AED" stroke-opacity="0.03" stroke-width="2"/>
+  <line x1="500" y1="0" x2="900" y2="900" stroke="#FF6B6B" stroke-opacity="0.03" stroke-width="1.5"/>
+  <line x1="800" y1="0" x2="1200" y2="900" stroke="#7C3AED" stroke-opacity="0.03" stroke-width="2"/>
+  <line x1="1100" y1="0" x2="1440" y2="700" stroke="#FF6B6B" stroke-opacity="0.02" stroke-width="1"/>
+</svg>
