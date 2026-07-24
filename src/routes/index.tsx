@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getTrendingProducts, type Product } from "~/data/products";
+import { getPaymentLink } from "~/data/payment-links";
 import { baseMeta, canonicalLink, organizationLd } from "~/data/seo";
 
 export const Route = createFileRoute("/")({
@@ -37,57 +38,103 @@ function getGradient(index: number): string {
 }
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
+  const paymentLink = getPaymentLink(product.slug);
+
   return (
-    <Link
-      to="/products/$slug"
-      params={{ slug: product.slug }}
+    <div
       className="group flex flex-col overflow-hidden rounded-lg border transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
       style={{
         backgroundColor: "var(--color-bg-card)",
         borderColor: "var(--color-border)",
       }}
     >
-      {/* Image placeholder */}
-      <div
-        className={`flex h-48 items-center justify-center bg-gradient-to-br ${getGradient(index)} p-6`}
+      <Link
+        to="/products/$slug"
+        params={{ slug: product.slug }}
+        className="flex flex-col"
       >
-        <span
-          className="text-center text-sm font-semibold text-white drop-shadow-md"
-          style={{ fontFamily: "var(--font-headline)" }}
+        {/* Image placeholder */}
+        <div
+          className={`flex h-48 items-center justify-center bg-gradient-to-br ${getGradient(index)} p-6`}
         >
-          {product.name}
-        </span>
+          <span
+            className="text-center text-sm font-semibold text-white drop-shadow-md"
+            style={{ fontFamily: "var(--font-headline)" }}
+          >
+            {product.name}
+          </span>
+        </div>
+        <div className="flex flex-col gap-2 p-4 pb-2">
+          <span
+            className="inline-block w-fit rounded-full px-2 py-0.5 text-xs font-medium"
+            style={{
+              backgroundColor: "var(--color-accent-primary)",
+              color: "#fff",
+            }}
+          >
+            {product.category}
+          </span>
+          <h3
+            className="text-base font-semibold"
+            style={{
+              fontFamily: "var(--font-headline)",
+              color: "var(--color-text-inverse)",
+            }}
+          >
+            {product.name}
+          </h3>
+          <p
+            className="text-lg font-bold"
+            style={{
+              fontFamily: "var(--font-body)",
+              color: "var(--color-accent-warm)",
+            }}
+          >
+            ${product.price.toFixed(2)}
+          </p>
+        </div>
+      </Link>
+      <div className="px-4 pb-4 pt-0">
+        {paymentLink ? (
+          <a
+            href={paymentLink}
+            className="inline-flex w-full items-center justify-center gap-1 rounded-full px-3 py-2 text-sm font-semibold transition-all duration-200 hover:opacity-90"
+            style={{
+              backgroundColor: "var(--color-sunset-coral)",
+              color: "#fff",
+              fontFamily: "var(--font-body)",
+            }}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            Buy
+          </a>
+        ) : (
+          <span
+            className="inline-flex w-full items-center justify-center rounded-full px-3 py-2 text-sm font-medium opacity-50"
+            style={{
+              backgroundColor: "var(--color-bg-elevated)",
+              color: "var(--color-text-muted)",
+              fontFamily: "var(--font-body)",
+            }}
+          >
+            Coming Soon
+          </span>
+        )}
       </div>
-      <div className="flex flex-col gap-2 p-4">
-        <span
-          className="inline-block w-fit rounded-full px-2 py-0.5 text-xs font-medium"
-          style={{
-            backgroundColor: "var(--color-accent-primary)",
-            color: "#fff",
-          }}
-        >
-          {product.category}
-        </span>
-        <h3
-          className="text-base font-semibold"
-          style={{
-            fontFamily: "var(--font-headline)",
-            color: "var(--color-text-inverse)",
-          }}
-        >
-          {product.name}
-        </h3>
-        <p
-          className="text-lg font-bold"
-          style={{
-            fontFamily: "var(--font-body)",
-            color: "var(--color-accent-warm)",
-          }}
-        >
-          ${product.price.toFixed(2)}
-        </p>
-      </div>
-    </Link>
+    </div>
   );
 }
 
