@@ -1,7 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getTrendingProducts, type Product } from "~/data/products";
+import { baseMeta, canonicalLink, organizationLd } from "~/data/seo";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      ...baseMeta({
+        ogType: "website",
+        path: "/",
+      }),
+    ],
+    links: [canonicalLink("/")],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(organizationLd()),
+      },
+    ],
+  }),
   component: Home,
 });
 

@@ -1,16 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { products, type Product } from "~/data/products";
+import { baseMeta, canonicalLink } from "~/data/seo";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: [
-      { title: "All Products — TrendDrop" },
-      {
-        name: "description",
-        content:
+      ...baseMeta({
+        title: "All Products — TrendDrop",
+        description:
           "Browse our full catalog of 16 trending products across home decor, tech, fashion, wellness, and more. AI-curated, always fresh.",
-      },
+        ogType: "website",
+        path: "/products",
+      }),
     ],
+    links: [canonicalLink("/products")],
   }),
   component: ProductsPage,
 });

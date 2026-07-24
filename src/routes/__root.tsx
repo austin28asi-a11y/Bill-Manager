@@ -9,18 +9,14 @@ import type { ReactNode } from "react";
 
 import appCss from "~/styles/app.css?url";
 import logoIcon from "~/assets/logo-icon.svg";
+import { baseMeta } from "~/data/seo";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TrendDrop — Your Radar for What's Next" },
-      {
-        name: "description",
-        content:
-          "AI-powered trend drops. Shop the moment before it's everywhere. Discover trending products in home decor, tech, fashion, wellness, and more.",
-      },
+      ...baseMeta(),
     ],
     links: [
       { rel: "stylesheet", href: appCss },

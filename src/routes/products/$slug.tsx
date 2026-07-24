@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getProductBySlug } from "~/data/products";
+import { baseMeta, canonicalLink, productLd } from "~/data/seo";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -11,8 +12,19 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData.name} — TrendDrop` },
-      { name: "description", content: loaderData.description },
+      ...baseMeta({
+        title: `${loaderData.name} — TrendDrop`,
+        description: loaderData.description,
+        ogType: "product",
+        path: `/products/${loaderData.slug}`,
+      }),
+    ],
+    links: [canonicalLink(`/products/${loaderData.slug}`)],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(productLd(loaderData)),
+      },
     ],
   }),
   component: ProductPage,

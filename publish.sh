@@ -11,6 +11,9 @@ cd "$(dirname "$0")"
 umask 002
 mkdir -p .run
 
+# Generate sitemap.xml and robots.txt from product data before building
+bun run scripts/generate-seo.ts
+
 # The workspace starts as sources only (the coming-soon placeholder serves from
 # the image's pre-built copy), so the first publish installs deps here. No-op
 # once node_modules is current.
