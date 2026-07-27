@@ -31,20 +31,9 @@ export const Route = createFileRoute("/products/$slug")({
   component: ProductPage,
 });
 
-const GRADIENT_COLORS = [
-  "from-[#7C3AED] to-[#A78BFA]",
-  "from-[#FF6B6B] to-[#FCA5A5]",
-  "from-[#06B6D4] to-[#67E8F9]",
-  "from-[#F59E0B] to-[#FCD34D]",
-  "from-[#EC4899] to-[#F9A8D4]",
-  "from-[#10B981] to-[#6EE7B7]",
-  "from-[#8B5CF6] to-[#C4B5FD]",
-  "from-[#F97316] to-[#FDBA74]",
-];
 
 function ProductPage() {
   const product = Route.useLoaderData();
-  const gradient = GRADIENT_COLORS[(product.id - 1) % GRADIENT_COLORS.length];
 
   return (
     <main className="flex-1 px-4 py-12">
@@ -72,16 +61,13 @@ function ProductPage() {
         </Link>
 
         <div className="grid gap-10 lg:grid-cols-2">
-          {/* Product image placeholder */}
-          <div
-            className={`flex min-h-[400px] items-center justify-center rounded-xl bg-gradient-to-br ${gradient} p-12`}
-          >
-            <span
-              className="text-center text-2xl font-bold text-white drop-shadow-lg"
-              style={{ fontFamily: "var(--font-headline)" }}
-            >
-              {product.name}
-            </span>
+          {/* Product image */}
+          <div className="flex min-h-[400px] items-center justify-center overflow-hidden rounded-xl bg-[var(--color-bg-card)]">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="h-full w-full object-cover"
+            />
           </div>
 
           {/* Product details */}

@@ -19,24 +19,12 @@ export const Route = createFileRoute("/products/")({
   component: ProductsPage,
 });
 
-const GRADIENT_COLORS = [
-  "from-[#7C3AED] to-[#A78BFA]",
-  "from-[#FF6B6B] to-[#FCA5A5]",
-  "from-[#06B6D4] to-[#67E8F9]",
-  "from-[#F59E0B] to-[#FCD34D]",
-  "from-[#EC4899] to-[#F9A8D4]",
-  "from-[#10B981] to-[#6EE7B7]",
-  "from-[#8B5CF6] to-[#C4B5FD]",
-  "from-[#F97316] to-[#FDBA74]",
-];
-
 function getUniqueCategories(): string[] {
   const cats = products.map((p) => p.category);
   return [...new Set(cats)];
 }
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
-  const gradient = GRADIENT_COLORS[index % GRADIENT_COLORS.length];
   const paymentLink = getPaymentLink(product.slug);
 
   return (
@@ -52,15 +40,12 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         params={{ slug: product.slug }}
         className="flex flex-col"
       >
-        <div
-          className={`flex h-48 items-center justify-center bg-gradient-to-br ${gradient} p-6`}
-        >
-          <span
-            className="text-center text-sm font-semibold text-white drop-shadow-md"
-            style={{ fontFamily: "var(--font-headline)" }}
-          >
-            {product.name}
-          </span>
+        <div className="flex h-48 items-center justify-center overflow-hidden bg-[var(--color-bg-card)]">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-full w-full object-cover"
+          />
         </div>
         <div className="flex flex-col gap-2 p-4 pb-2">
           <div className="flex flex-wrap gap-1">
